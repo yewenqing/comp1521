@@ -7,6 +7,11 @@
 
 #![tabsize(8)]
 
+
+
+
+
+
 main:                 		# int main(void)
 	la	$a0, prompt	# printf("Enter a number: ");
 	li	$v0, 4
@@ -14,14 +19,24 @@ main:                 		# int main(void)
 
 	li	$v0, 5		# scanf("%d", number);
 	syscall
+	move	$t1, $v0	# t1 = number
+	
 
-	li	$a0, 42		# printf("%d", 42);
+	li 	$t0, 1		# i = 1;
+
 	li	$v0, 1
-	syscall
 
-	li	$a0, '\n'	# printf("%c", '\n');
-	li	$v0, 11
-	syscall
+
+loop: 
+	bgt	$t0, $t1, end
+	move	$a0, $t0
+	li	$v0, 1
+	syscall			# printf("%d\n", i);
+	li $a0, '\n'
+	li $v0, 11
+	syscall          	# \n	
+	add	$t0, $t0, 1	# i = i + 1;
+	j 	loop
 
 end:
 	li	$v0, 0
